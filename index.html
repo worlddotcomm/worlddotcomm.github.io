@@ -330,6 +330,17 @@ a.wordmark, a.wordmark:visited, a.wordmark:hover { color: #d8f7c5; }
  .site-head a.wordmark { font-size: 30px; }
  .site-head .head-inner { gap: 6px 8px; }
 }
+
+.skills-table th { width: 110px; }
+.coursework-title { margin: 14px 0 6px; font-size: 13px; line-height: 1.4; font-weight: normal; color: var(--green); }
+.code-sample { border: 1px solid var(--line); background: var(--panel-2); margin-bottom: 6px; }
+.code-sample summary { cursor: pointer; padding: 7px 9px; color: var(--green); }
+.code-sample summary:hover { color: var(--yellow); }
+.code-sample summary:focus-visible, .code-content pre:focus-visible { outline: 2px solid var(--yellow); outline-offset: -2px; }
+.code-sample[open] summary { border-bottom: 1px solid var(--line); }
+.code-content { padding: 8px; min-width: 0; }
+.code-content pre { margin: 0; padding: 10px; max-width: 100%; overflow-x: auto; white-space: pre; background: #050805; color: var(--text); border: 1px solid var(--line); font: 12px/1.5 Consolas, "Courier New", monospace; tab-size: 4; }
+.code-content code { font: inherit; }
 </style>
 </head>
 <body id="top">
@@ -489,6 +500,136 @@ a.wordmark, a.wordmark:visited, a.wordmark:hover { color: #d8f7c5; }
 <p>I'm a junior in electrical engineering at UNM in Albuquerque. I'm graduating in May 2028. Before UNM, I did my associate degrees in engineering and math at CNM. Last summer, I did clean room research at CHTM.</p>
 <p>I'm interested in RF and electronics. I'm looking for a Summer 2027 internship.</p>
 <p>I like to climb, hike, play games, and play music.</p>
+</div>
+</section>
+
+<section class="widget" id="skills" aria-labelledby="skills-title">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4-3.5 4M9 2 7 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><h2 class="widget-title" id="skills-title">Skills</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="skills-body" aria-label="Collapse Skills" hidden>&minus;</button></div>
+<div class="widget-body" id="skills-body">
+<table class="skills-table">
+<tr><th scope="row">Programming</th><td>VHDL, MATLAB, C</td></tr>
+<tr><th scope="row">Tools</th><td>Vivado, LabVIEW, COMSOL, LTspice, GitHub, Excel</td></tr>
+<tr><th scope="row">Digital</th><td>FPGA design, combinational and sequential logic, state machines, testbenches</td></tr>
+<tr><th scope="row">Circuits</th><td>AC circuit analysis, phasors, Laplace transforms, transistor circuits, electromagnetics</td></tr>
+<tr><th scope="row">Lab</th><td>oscilloscope, function generator, multimeter, DC power supply, clean room work, HF wet etching, microscope imaging</td></tr>
+<tr><th scope="row">Computer</th><td>PC hardware repair, software troubleshooting</td></tr>
+</table>
+<h3 class="coursework-title">Coursework</h3>
+<table class="skills-table">
+<tr><th scope="row">Completed</th><td>Electromagnetic Fields &amp; Waves, Electronics I, Circuit Analysis II, Computer Logic Design, Instrumentation, Programming Fundamentals</td></tr>
+<tr><th scope="row">Spring 2027</th><td>Signals and Systems, Electronics II, Microprocessors, Probabilistic Methods</td></tr>
+</table>
+</div>
+</section>
+
+<section class="widget" id="code" aria-labelledby="code-title">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4-3.5 4M9 2 7 14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><h2 class="widget-title" id="code-title">Code</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="code-body" aria-label="Collapse Code" hidden>&minus;</button></div>
+<div class="widget-body" id="code-body">
+<details class="code-sample" open>
+<summary>VHDL - Eight-bit register</summary>
+<div class="code-content">
+<p>Stores an 8-bit value on each rising edge of the clock.</p>
+<pre tabindex="0" aria-label="VHDL - Eight-bit register"><code>library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity Eight_Bit_Register is
+    Port ( CLK : in  STD_LOGIC;
+           D   : in  STD_LOGIC_VECTOR (7 downto 0);
+           Q   : out STD_LOGIC_VECTOR (7 downto 0));
+end Eight_Bit_Register;
+
+architecture Behavioral of Eight_Bit_Register is
+begin
+
+    state: process (CLK)
+    begin
+        if CLK'event and CLK = '1' then
+            Q &lt;= D;
+        end if;
+    end process;
+
+end Behavioral;</code></pre>
+</div>
+</details>
+<details class="code-sample">
+<summary>VHDL - Frequency divider</summary>
+<div class="code-content">
+<p>Divides a 100 MHz clock to produce a 1 Hz output.</p>
+<pre tabindex="0" aria-label="VHDL - Frequency divider"><code>library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity Frequency_Divider is
+    Port ( Clock_System : in STD_LOGIC;
+           Clock_1Hz : out STD_LOGIC);
+end Frequency_Divider;
+
+architecture Behavioral of Frequency_Divider is
+constant Count_Limit : INTEGER := 50000000;
+signal count : INTEGER := 1;
+signal sClock_1Hz : STD_LOGIC := '0';
+begin
+
+process (Clock_System)
+begin
+    if Clock_System'event and Clock_System = '1' then
+        if count = Count_Limit then
+            Clock_1Hz &lt;= not sClock_1Hz;
+            sClock_1Hz &lt;= not sClock_1Hz;
+            count &lt;= 1;
+        else
+            count &lt;= count + 1;
+        end if;
+    end if;
+end process;
+
+end Behavioral;</code></pre>
+</div>
+</details>
+<details class="code-sample">
+<summary>MATLAB - Oscillating spring</summary>
+<div class="code-content">
+<p>Calculates and plots the displacement of an oscillating spring.</p>
+<pre tabindex="0" aria-label="MATLAB - Oscillating spring"><code>time=(0:10)';
+w=0.6;
+A=4;
+
+x=A*cos(w*time);
+
+T=table(time,x, ...
+    'VariableNames',{'Time', 'Displacement'});
+disp(T)
+
+plot(time,x);
+xlabel('Time');
+ylabel('Displacement');
+title('Oscillating Spring');</code></pre>
+</div>
+</details>
+<details class="code-sample">
+<summary>MATLAB - Temperature data</summary>
+<div class="code-content">
+<p>Plots simulated temperature readings and finds the highest and lowest values.</p>
+<pre tabindex="0" aria-label="MATLAB - Temperature data"><code>time=(0:.5:120)';
+n=length(time);
+temps = 2 .* randn(n,1) + 70;
+
+plot(time,temps);
+xlabel('Time (min)');
+ylabel('Temperature (F)');
+title('Climate Control Simulation')
+
+[max_temp, idx_max] =max(temps);
+time_max= time(idx_max);
+
+[min_temp, idx_min] =min(temps);
+time_min= time(idx_min);
+
+fprintf('Max temp of %.2f at time %.1f minutes\n', max_temp, time_max)
+fprintf('Min temp of %.2f at time %.1f minutes\n', min_temp, time_min)</code></pre>
+</div>
+</details>
+<figure class="code-figure" style="--fig-width: 720px"><a href="images/register-waveform.png"><img src="images/register-waveform.png" alt="Simulation waveform of the eight-bit register" width="993" height="240" loading="lazy"></a><figcaption>Simulation of the eight-bit register.</figcaption></figure>
+<figure class="code-figure" style="--fig-width: 560px"><a href="images/oscillating-spring.png"><img src="images/oscillating-spring.png" alt="Plot of the displacement of an oscillating spring over time" width="1008" height="504" loading="lazy"></a><figcaption>Displacement calculated by the oscillating spring code.</figcaption></figure>
 </div>
 </section>
 
