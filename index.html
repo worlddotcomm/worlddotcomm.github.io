@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gia Hamilton - Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Gia Hamilton, Electrical Engineering, University of New Mexico.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/anton.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face { font-family: "Anton"; src: url("fonts/anton.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+:root {
+ --bg: #050705;
+ --panel: #0b0e0b;
+ --panel-2: #111511;
+ --line: #232a22;
+ --line-hi: #3a463a;
+ --text: #d6ddd2;
+ --muted: #8d988a;
+ --green: #8cff1a;
+ --green-dim: #4f9a0c;
+ --yellow: #ffd21f;
+ --display: "Anton", "Arial Narrow", Impact, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+ margin: 0;
+ color: var(--text);
+ background-color: var(--bg);
+ background-image:
+  linear-gradient(rgba(140,255,26,.035) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(140,255,26,.035) 1px, transparent 1px);
+ background-size: 24px 24px;
+ font: 13px/1.5 Verdana, Tahoma, Arial, sans-serif;
+}
+a { color: var(--green); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:hover { color: var(--yellow); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+img { max-width: 100%; }
+p { margin: 0 0 9px; }
+p:last-child { margin-bottom: 0; }
+
+.album-banner { position: relative; overflow: hidden; background: #000; border-bottom: 2px solid var(--green-dim); padding: 5px 0; }
+.album-track { display: flex; width: max-content; }
+.album-set { display: flex; flex: 0 0 auto; }
+.album-set > span { display: block; flex: 0 0 104px; padding: 0 3px; }
+.album-set img { display: block; width: 98px; height: 98px; object-fit: contain; border: 1px solid #2c362b; background: #000; }
+@media (prefers-reduced-motion: no-preference) {
+ .album-track { animation: album-scroll 70s linear infinite; }
+ .album-banner:hover .album-track { animation-play-state: paused; }
+}
+@keyframes album-scroll { to { transform: translateX(-50%); } }
+.album-banner.paused .album-track { animation-play-state: paused !important; }
+
+.site-head { border-bottom: 1px solid var(--line); background: #070907; }
+.head-inner { width: min(1320px, calc(100% - 20px)); margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 8px 0; }
+.wordmark { font-family: var(--display); text-transform: uppercase; line-height: .82; letter-spacing: .01em; color: #f2f5ef; text-decoration: none; display: block; flex: 0 0 auto; }
+.wordmark span { display: block; font-size: 30px; }
+.wordmark span + span { font-size: 46px; color: var(--green); }
+.topnav { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.btn {
+ display: inline-block;
+ font-family: var(--display); text-transform: uppercase; letter-spacing: .06em;
+ font-size: 17px; line-height: 1; text-decoration: none;
+ padding: 9px 16px 8px;
+ color: var(--yellow);
+ background: linear-gradient(#262c25, #0d100d 55%, #080a08);
+ border: 1px solid #000;
+ border-top-color: #4a5548; border-left-color: #3a443a;
+ box-shadow: inset 0 0 0 1px #1a201a, 1px 1px 0 #000;
+}
+.btn:hover { color: #fff3b0; background: linear-gradient(#313a30, #121612 55%, #0a0c0a); }
+.btn.green { color: #071000; background: linear-gradient(#b6ff4d, #7be600 55%, #5fbf00); border-color: #2c5a00; border-top-color: #d6ff8a; border-left-color: #b6ff4d; }
+.btn.green:hover { color: #000; background: linear-gradient(#ccff7a, #93f51a 55%, #74d800); }
+
+.page { width: min(1320px, calc(100% - 20px)); margin: 10px auto 20px; }
+.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 10px; align-items: start; }
+.col { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.widget { background: var(--panel); border: 1px solid var(--line); scroll-margin-top: 8px; }
+.widget-head {
+ display: flex; align-items: center; gap: 7px;
+ padding: 4px 5px 4px 7px;
+ background: linear-gradient(#1b211a, #0e120e);
+ border-bottom: 1px solid var(--line);
+}
+.icon { width: 14px; height: 14px; flex: 0 0 14px; color: var(--green); display: inline-flex; }
+.icon svg { width: 14px; height: 14px; fill: currentColor; }
+.widget-title { margin: 0; flex: 1 1 auto; min-width: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .05em; font-size: 16px; line-height: 1.15; color: var(--yellow); overflow-wrap: anywhere; }
+.project-head .widget-title { font-size: 20px; color: var(--green); }
+.collapse {
+ flex: 0 0 auto; width: 20px; height: 18px; padding: 0;
+ font: bold 14px/16px Verdana, sans-serif; color: var(--green);
+ background: linear-gradient(#20261f, #0b0e0b);
+ border: 1px solid #000; border-top-color: #465244; border-left-color: #384236;
+ cursor: pointer;
+}
+.collapse:hover { color: var(--yellow); }
+.widget-body { padding: 9px 10px; }
+.widget.collapsed .widget-body { display: none; }
+.widget.collapsed .widget-head { border-bottom: 0; }
+
+.pname { font-family: var(--display); font-size: 24px; text-transform: uppercase; color: #f2f5ef; letter-spacing: .02em; margin-bottom: 6px; }
+.contact { margin: 0; }
+.contact dt { font-size: 11px; text-transform: uppercase; color: var(--muted); letter-spacing: .06em; }
+.contact dd { margin: 0 0 7px; }
+.contact dd:last-child { margin-bottom: 0; }
+.pause-control { display: block; margin-top: 8px; padding: 0; background: none; border: 0; color: var(--green); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.pause-control:hover { color: var(--yellow); }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: left; vertical-align: top; padding: 5px 6px; border-bottom: 1px solid var(--line); }
+tr:last-child th, tr:last-child td { border-bottom: 0; }
+th { width: 64px; color: var(--yellow); font-weight: normal; text-transform: uppercase; font-size: 11px; letter-spacing: .04em; background: var(--panel-2); }
+.index-list { margin: 0; padding: 0; list-style: none; counter-reset: idx; }
+.index-list li { counter-increment: idx; display: grid; grid-template-columns: 22px 1fr; gap: 4px; padding: 5px 0; border-bottom: 1px dotted #2a332a; }
+.index-list li:last-child { border-bottom: 0; }
+.index-list li::before { content: counter(idx, decimal-leading-zero); font-family: var(--display); color: var(--green); font-size: 15px; }
+
+.feature { position: relative; overflow: hidden; border: 1px solid var(--line-hi); background: #020402; min-height: 460px; display: flex; align-items: flex-end; justify-content: center; }
+#tunnel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.feature.show-slide .slide.on { opacity: 1; }
+.feature-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 34%, rgba(0,0,0,0) 62%); pointer-events: none; }
+.feature:not(.show-slide) .feature-shade { background: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,.15) 0%, rgba(0,0,0,0) 45%), linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.2) 36%, rgba(0,0,0,0) 60%); }
+.feature-copy { position: relative; z-index: 2; text-align: center; padding: 18px 16px 22px; max-width: 680px; }
+.feature-copy h1 { margin: 0 0 8px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 6vw, 84px); line-height: .86; color: #f4f7f1; text-shadow: 0 0 16px rgba(0,0,0,.95), 0 2px 0 #000; letter-spacing: .01em; }
+.feature-copy h1 span { display: inline; }
+.feature-copy h1 span + span { color: var(--green); margin-left: .18em; }
+.feature-line { margin: 0 0 14px; font-size: 14px; color: #eef3ea; text-shadow: 0 1px 3px #000, 0 0 10px #000; }
+.feature-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.feature-tools { position: absolute; right: 6px; top: 6px; z-index: 3; display: flex; gap: 4px; align-items: center; }
+.motion-toggle, .slide-btn {
+ font: 11px Verdana, sans-serif; color: var(--green); background: rgba(0,0,0,.72);
+ border: 1px solid #2c362b; padding: 2px 6px; cursor: pointer;
+}
+.motion-toggle:hover, .slide-btn:hover { color: var(--yellow); }
+.slide-dots { display: flex; gap: 4px; }
+.slide-btn[aria-current="true"] { color: #071000; background: var(--green); border-color: var(--green); }
+
+.project-body { padding: 12px 14px 14px; font-size: 13px; }
+.meta { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+.part { display: inline-block; max-width: 100%; }
+ul { margin: 0 0 10px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+li::marker { color: var(--green); }
+figure { margin: 18px auto; width: 100%; max-width: var(--fig-width, 100%); min-width: 0; }
+.image-link { display: block; border: 1px solid #2c362b; background: #fff; padding: 3px; }
+figure img { display: block; width: 100%; height: auto; object-fit: contain; }
+figcaption { text-align: center; font-size: 12px; color: #aab4a6; margin-top: 5px; line-height: 1.45; }
+.project-body > figure:last-child, .pair:last-child { margin-bottom: 0; }
+.pair { display: grid; grid-template-columns: var(--columns); gap: 12px; align-items: center; margin: 18px 0 0; }
+.pair figure { margin: 0; max-width: 100%; }
+.research-pair { align-items: start; }
+
+.portrait { margin: 0 0 9px; padding: 2px; border: 1px solid #2c362b; background: #000; }
+.portrait img { display: block; width: 100%; height: auto; }
+.pics-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.pics-grid figure { margin: 0; }
+.pics-grid a { display: block; border: 1px solid #2c362b; padding: 2px; background: #000; }
+.pics-grid img { display: block; width: 100%; height: auto; }
+.pics-grid figcaption { margin-top: 3px; }
+
+footer { width: min(1320px, calc(100% - 20px)); margin: 0 auto 16px; text-align: right; font-size: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+
+@media (max-width: 1100px) {
+ .layout { grid-template-columns: 230px minmax(0, 1fr); }
+ .col-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 760px) {
+ html { scroll-behavior: auto; }
+ .head-inner { flex-wrap: wrap; gap: 8px; }
+ .wordmark span { font-size: 22px; }
+ .wordmark span + span { font-size: 34px; }
+ .topnav { width: 100%; margin-left: 0; }
+ .btn { font-size: 15px; padding: 8px 11px 7px; flex: 1 1 auto; text-align: center; }
+ .layout { grid-template-columns: minmax(0, 1fr); }
+ .col-center { order: -1; }
+ .col-right { grid-column: auto; display: flex; flex-direction: column; }
+ .feature { min-height: 340px; }
+ .feature-copy h1 span { display: block; }
+ .feature-copy h1 span + span { margin-left: 0; }
+ .pair { grid-template-columns: minmax(0, 1fr); }
+ .pair figure + figure { margin-top: 14px; }
+ .album-set > span { flex-basis: 76px; padding-inline: 2px; }
+ .album-set img { width: 72px; height: 72px; }
+ .portrait { max-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+ .album-track { animation: none !important; transform: none !important; }
+ .pause-control { display: none; }
+ .slide { transition: none; }
+}
+/* 3. Retro terminal - VT323 (SIL Open Font License)
+   Copy fonts/retro-terminal.woff into the site's fonts/ folder.
+   Append this CSS after the existing styles in index.html. */
+@font-face {
+ font-family: "Name Option 3";
+ src: url("fonts/retro-terminal.woff") format("woff");
+ font-style: normal;
+ font-weight: 400;
+ font-display: swap;
+}
+a.wordmark, .feature-copy h1, .pname {
+ font-family: "Name Option 3", monospace;
+ font-style: normal;
+ font-weight: 400;
+ font-synthesis: none;
+ text-transform: lowercase;
+ letter-spacing: 0;
+ color: #d8f7c5;
+ line-height: 1.15;
+ overflow-wrap: normal;
+}
+a.wordmark { font-size: 51px; white-space: nowrap; }
+a.wordmark span, .feature-copy h1 span {
+ display: inline;
+ font: inherit;
+ color: inherit;
+ text-transform: inherit;
+ letter-spacing: inherit;
+}
+a.wordmark span + span { margin-left: .3em; }
+.feature-copy h1 {
+ font-family: "Name Option 3", Georgia, serif;
+ font-size: 88px;
+ margin: 0 0 10px;
+}
+.feature-copy h1 span + span { margin-left: .3em; }
+.pname { font-size: 36px; margin-bottom: 6px; }
+
+
+a.wordmark, .pname { display: inline-block; }
+.feature-copy h1 { display: inline-block; background: rgba(0,5,0,.72); border: 1px solid rgba(216,247,197,.55); padding: 8px 16px 4px; text-shadow: 0 0 2px #000, 0 0 10px rgba(140,255,100,.65); }
+
+
+
+
+@media (max-width: 760px) {
+ a.wordmark { font-size: 36px; }
+ .feature-copy h1 { font-size: 61px; }
+ .feature-copy h1 span { display: inline; }
+ .feature-copy h1 span + span { margin-left: .3em; }
+}
+@media (max-width: 360px) {
+ a.wordmark { font-size: 32px; }
+ .feature-copy h1 { font-size: 53px; }
+}
+
+a.wordmark span + span { color: #d8f7c5; }
+.feature-copy h1 span + span { color: #d8f7c5; }
+.feature-copy h1 span, .feature-copy h1 span + span { display: inline; }
+@media (max-width: 760px) {
+ .feature-copy h1 { font-size: 43px; white-space: nowrap; max-width: 100%; }
+ .feature-copy h1 span, .feature-copy h1 span + span { display: inline; }
+ .feature-copy h1 span + span { margin-left: .22em; }
+ .feature-copy h1::before, .feature-copy h1::after { display: none; }
+}
+
+.wordmark-heading { display: block; margin: 0; padding: 0; font-size: inherit; line-height: 1; flex: 0 0 auto; }
+a.wordmark, a.wordmark:visited, a.wordmark:hover { color: #d8f7c5; }
+.site-head { position: sticky; top: 0; z-index: 20; }
+.widget { scroll-margin-top: 86px; }
+#projects { scroll-margin-top: 86px; }
+.feature { align-items: flex-end; }
+.feature-copy { width: calc(100% - 32px); max-width: none; margin: 0 16px 16px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; background: rgba(3,7,3,.82); border: 1px solid #2c362b; }
+.feature-line { margin: 0; font-size: 15px; }
+.feature-actions { flex: 0 0 auto; }
+.music-top { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 0 0 auto; padding: 7px 10px; font-size: 15px; }
+.music-top svg { width: 17px; height: 17px; fill: currentColor; stroke: none; }
+.music-top #music-top-icon { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.music-top[aria-pressed="true"], .music-mute[aria-pressed="true"] { color: var(--yellow); border-color: var(--yellow); }
+
+.music-player { background: #050805; border: 1px solid #2c362b; padding: 8px; margin-bottom: 10px; }
+.music-now { min-height: 38px; margin-bottom: 6px; }
+.music-title { color: var(--green); font: 22px/1.1 "Name Option 3", monospace; overflow-wrap: anywhere; }
+.music-artist { color: #b3beaf; font-size: 11px; margin-top: 2px; }
+.music-player input[type=range] { width: 100%; min-width: 0; margin: 0; accent-color: var(--green); cursor: pointer; }
+.music-seek-row input { height: 18px; display: block; }
+.music-time { display: flex; justify-content: space-between; color: #aab4a6; font-size: 10px; font-variant-numeric: tabular-nums; }
+.music-transport { display: flex; align-items: center; gap: 5px; margin: 8px 0; }
+.music-transport button { min-width: 32px; height: 30px; padding: 4px 7px; border: 1px solid #000; border-top-color: #465244; border-left-color: #384236; background: linear-gradient(#252c24,#0b0e0b); color: var(--green); cursor: pointer; font: 11px Verdana, sans-serif; }
+.music-transport button:hover { color: var(--yellow); border-color: #718068; }
+.music-transport svg { width: 14px; height: 14px; fill: currentColor; display: block; margin: auto; }
+.music-transport .music-main { background: var(--green); color: #071000; border-color: #4f9a0c; }
+.music-transport .music-mute { flex: 1; padding-inline: 6px; }
+.music-volume-row { display: flex; align-items: center; gap: 8px; color: #b3beaf; font-size: 11px; }
+.music-player + p { margin-top: 0; }
+@media (max-width: 760px) {
+ .site-head .head-inner { padding: 6px 0; }
+ .topnav { order: 3; }
+ .music-top { margin-left: auto; flex: 0 0 auto; width: auto; }
+ .widget, #projects { scroll-margin-top: 150px; }
+ .feature-copy { width: calc(100% - 20px); margin: 0 10px 10px; padding: 10px; flex-direction: column; align-items: stretch; gap: 10px; text-align: center; }
+ .feature-line { font-size: 13px; }
+ .music-transport button { min-height: 36px; min-width: 38px; }
+ a.wordmark { font-size: 44px; }
+}
+
+.post-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 12px; margin-bottom: 7px; }
+.post-title { margin: 0; color: var(--green); font: 400 14px/1.3 Verdana, Tahoma, Arial, sans-serif; }
+.post-head { justify-content: flex-start; }
+.post-head time { color: #aab4a6; font-size: 12px; }
+.post + .post { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.post-body { overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+ .site-head .head-inner { flex-wrap: wrap; gap: 8px 12px; }
+ .topnav { gap: 4px; }
+ .topnav .btn { padding-left: 12px; padding-right: 12px; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
+ .site-head a.wordmark { font-size: 40px; }
+ .topnav .btn { font-size: 15px; padding-left: 8px; padding-right: 8px; letter-spacing: .03em; }
+}
+@media (max-width: 760px) {
+ .topnav { display: grid; grid-template-columns: repeat(6, minmax(0, auto)); gap: 4px; }
+ .topnav .btn { padding: 8px 4px 7px; font-size: 15px; letter-spacing: .02em; }
+}
+@media (max-width: 520px) {
+ .topnav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+ .topnav .btn { font-size: 15px; padding-left: 3px; padding-right: 3px; }
+ .widget, #projects { scroll-margin-top: 160px; }
+}
+@media (min-width: 421px) and (max-width: 520px) {
+ .topnav { grid-template-columns: repeat(6, minmax(0, auto)); }
+}
+@media (max-width: 360px) {
+ .site-head a.wordmark { font-size: 30px; }
+ .site-head .head-inner { gap: 6px 8px; }
+}
+</style>
+</head>
+<body id="top">
+<div class="album-banner">
+<div class="album-track">
+<div class="album-set">
+<span><img src="images/albums/cover-1.jpg" alt="TAGABOW (They Are Gutting a Body of Water) - Destiny XL" title="TAGABOW (They Are Gutting a Body of Water) - Destiny XL" width="400" height="400"></span>
+<span><img src="images/albums/cover-3.jpg" alt="feeble little horse - Hayday" title="feeble little horse - Hayday" width="400" height="400"></span>
+<span><img src="images/albums/cover-5.jpg" alt="Teethe - Teethe" title="Teethe - Teethe" width="400" height="400"></span>
+<span><img src="images/albums/cover-7.jpg" alt="villagerrr - Ohioan" title="villagerrr - Ohioan" width="400" height="400"></span>
+<span><img src="images/albums/cover-2.jpg" alt="TAGABOW (They Are Gutting a Body of Water) - S" title="TAGABOW (They Are Gutting a Body of Water) - S" width="400" height="400"></span>
+<span><img src="images/albums/cover-4.jpg" alt="feeble little horse - Girl with Fish" title="feeble little horse - Girl with Fish" width="400" height="400"></span>
+<span><img src="images/albums/cover-6.jpg" alt="Teethe - Magic Of The Sale" title="Teethe - Magic Of The Sale" width="400" height="400"></span>
+<span><img src="images/albums/cover-8.jpg" alt="villagerrr - Tear Your Heart Out" title="villagerrr - Tear Your Heart Out" width="400" height="400"></span>
+<span><img src="images/albums/cover-1.jpg" alt="TAGABOW (They Are Gutting a Body of Water) - Destiny XL" title="TAGABOW (They Are Gutting a Body of Water) - Destiny XL" width="400" height="400"></span>
+<span><img src="images/albums/cover-3.jpg" alt="feeble little horse - Hayday" title="feeble little horse - Hayday" width="400" height="400"></span>
+<span><img src="images/albums/cover-5.jpg" alt="Teethe - Teethe" title="Teethe - Teethe" width="400" height="400"></span>
+<span><img src="images/albums/cover-7.jpg" alt="villagerrr - Ohioan" title="villagerrr - Ohioan" width="400" height="400"></span>
+<span><img src="images/albums/cover-2.jpg" alt="TAGABOW (They Are Gutting a Body of Water) - S" title="TAGABOW (They Are Gutting a Body of Water) - S" width="400" height="400"></span>
+<span><img src="images/albums/cover-4.jpg" alt="feeble little horse - Girl with Fish" title="feeble little horse - Girl with Fish" width="400" height="400"></span>
+<span><img src="images/albums/cover-6.jpg" alt="Teethe - Magic Of The Sale" title="Teethe - Magic Of The Sale" width="400" height="400"></span>
+<span><img src="images/albums/cover-8.jpg" alt="villagerrr - Tear Your Heart Out" title="villagerrr - Tear Your Heart Out" width="400" height="400"></span>
+</div>
+<div class="album-set" aria-hidden="true">
+<span><img src="images/albums/cover-1.jpg" alt="" title="TAGABOW (They Are Gutting a Body of Water) - Destiny XL" width="400" height="400"></span>
+<span><img src="images/albums/cover-3.jpg" alt="" title="feeble little horse - Hayday" width="400" height="400"></span>
+<span><img src="images/albums/cover-5.jpg" alt="" title="Teethe - Teethe" width="400" height="400"></span>
+<span><img src="images/albums/cover-7.jpg" alt="" title="villagerrr - Ohioan" width="400" height="400"></span>
+<span><img src="images/albums/cover-2.jpg" alt="" title="TAGABOW (They Are Gutting a Body of Water) - S" width="400" height="400"></span>
+<span><img src="images/albums/cover-4.jpg" alt="" title="feeble little horse - Girl with Fish" width="400" height="400"></span>
+<span><img src="images/albums/cover-6.jpg" alt="" title="Teethe - Magic Of The Sale" width="400" height="400"></span>
+<span><img src="images/albums/cover-8.jpg" alt="" title="villagerrr - Tear Your Heart Out" width="400" height="400"></span>
+<span><img src="images/albums/cover-1.jpg" alt="" title="TAGABOW (They Are Gutting a Body of Water) - Destiny XL" width="400" height="400"></span>
+<span><img src="images/albums/cover-3.jpg" alt="" title="feeble little horse - Hayday" width="400" height="400"></span>
+<span><img src="images/albums/cover-5.jpg" alt="" title="Teethe - Teethe" width="400" height="400"></span>
+<span><img src="images/albums/cover-7.jpg" alt="" title="villagerrr - Ohioan" width="400" height="400"></span>
+<span><img src="images/albums/cover-2.jpg" alt="" title="TAGABOW (They Are Gutting a Body of Water) - S" width="400" height="400"></span>
+<span><img src="images/albums/cover-4.jpg" alt="" title="feeble little horse - Girl with Fish" width="400" height="400"></span>
+<span><img src="images/albums/cover-6.jpg" alt="" title="Teethe - Magic Of The Sale" width="400" height="400"></span>
+<span><img src="images/albums/cover-8.jpg" alt="" title="villagerrr - Tear Your Heart Out" width="400" height="400"></span>
+</div>
+</div>
+</div>
+
+<header class="site-head">
+<div class="head-inner">
+<h1 class="wordmark-heading"><a class="wordmark" href="#top" aria-label="Gia Hamilton"><span>Gia</span><span>Hamilton</span></a></h1>
+<nav class="topnav" aria-label="Sections">
+<a class="btn" href="#posts">Posts</a>
+<a class="btn" href="#about">About</a>
+<a class="btn" href="#projects">Projects</a>
+<a class="btn" href="#interests">Interests</a>
+<a class="btn" href="#pics">Pics</a>
+<a class="btn" href="#contact">Contact</a>
+</nav>
+<button type="button" id="music-top-mute" class="btn music-top" aria-label="Mute music" aria-pressed="false" title="Mute music"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.5h3l4-3.5v12l-4-3.5H2z"/><path id="music-top-icon" d="M12 6.5c2 2 2 5 0 7M14.5 4c4 3.5 4 8.5 0 12"/></svg><span id="music-top-label">Mute</span></button>
+</div>
+</header>
+
+<div class="page">
+<div class="layout">
+<aside class="col col-left" aria-label="Profile">
+<section class="widget" id="profile">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z"/></svg></span><h2 class="widget-title">Profile</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="profile-body" aria-label="Collapse Profile" hidden>&minus;</button></div>
+<div class="widget-body" id="profile-body">
+<!-- PORTRAIT PHOTO -->
+<div class="portrait"><img src="images/selfie.jpg" alt="Gia Hamilton" width="900" height="1200"></div>
+<p>Albuquerque, New Mexico</p>
+<p>Electrical Engineering, University of New Mexico</p>
+<p>Expected May 2028</p>
+</div>
+</section>
+<section class="widget" id="contact">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 3.5 8 9l6.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><h2 class="widget-title">Contacting Gia</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="contact-body" aria-label="Collapse Contacting Gia" hidden>&minus;</button></div>
+<div class="widget-body" id="contact-body">
+<dl class="contact">
+<dt>Email</dt><dd><a href="mailto:giavanna.ives@gmail.com">giavanna.ives@gmail.com</a></dd>
+<dt>GitHub</dt><dd><a href="https://github.com/worlddotcomm">github.com/worlddotcomm</a></dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/gia-hamilton-b54330281/">View my profile</a></dd>
+</dl>
+</div>
+</section>
+<section class="widget" id="music">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 12.5a2 1.6 0 1 1-4 0 2 1.6 0 1 1 4 0zM14 11a2 1.6 0 1 1-4 0 2 1.6 0 1 1 4 0z" /><path d="M6 12.5V3l8-1.5V11M6 5.5 14 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><h2 class="widget-title">Music</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="music-body" aria-label="Collapse Music" hidden>&minus;</button></div>
+<div class="widget-body" id="music-body">
+<div class="music-player" id="music-player" role="group" aria-label="Background music">
+<div class="music-now">
+<div class="music-title" id="music-title" aria-live="polite"></div>
+<div class="music-artist" id="music-artist"></div>
+</div>
+<div class="music-seek-row">
+<input id="music-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+<div class="music-time"><span id="music-current">0:00</span><span id="music-duration">0:00</span></div>
+</div>
+<div class="music-transport">
+<button type="button" id="music-prev" aria-label="Previous track" title="Previous track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L5.5 8z"/></svg></button>
+<button type="button" id="music-play" class="music-main" aria-label="Play" title="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="music-play-icon" d="M4 2.5v11l9-5.5z"/></svg></button>
+<button type="button" id="music-next" aria-label="Next track" title="Next track"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7.5-5z"/></svg></button>
+<button type="button" id="music-mute" class="music-mute" aria-pressed="false">Mute</button>
+</div>
+<label class="music-volume-row"><span>Volume</span><input id="music-volume" type="range" min="0" max="100" value="35" aria-label="Volume"></label>
+</div>
+<audio id="background-audio" preload="metadata"></audio>
+<script type="application/json" id="music-tracks">[{"title": "Dior", "artist": "feeble little horse", "src": "audio/dior-instrumental.mp3", "duration": 213.42}, {"title": "Swimmer", "artist": "Broken Social Scene", "src": "audio/swimmer-instrumental.mp3", "duration": 175.56}, {"title": "Better", "artist": "", "src": "audio/better-instrumental.mp3", "duration": 180.38}, {"title": "Sand", "artist": "Swapmeet", "src": "audio/sand-instrumental.mp3", "duration": 204.46}]</script>
+<p><a href="https://open.spotify.com/playlist/37i9dQZEVXgvuLLK4005a0">My top songs of 2026 on Spotify</a></p>
+<button class="pause-control" type="button" hidden aria-pressed="false">Pause album banner</button>
+</div>
+</section>
+<section class="widget" id="interests">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l2 4.3 4.7.5-3.5 3.2 1 4.6L8 11.8l-4.2 2.3 1-4.6L1.3 6.3 6 5.8z"/></svg></span><h2 class="widget-title">Interests</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="interests-body" aria-label="Collapse Interests" hidden>&minus;</button></div>
+<div class="widget-body" id="interests-body">
+<table>
+<tr><th scope="row">General</th><td>rock climbing, hiking, playing music, electronics</td></tr>
+<tr><th scope="row">Music</th><td>shoegaze, indie, TAGABOW, feeble little horse, Teethe, villagerrr</td></tr>
+<tr><th scope="row">Games</th><td>Oblivion, Fallout 4, S.T.A.L.K.E.R., Stardew Valley, Barotrauma</td></tr>
+</table>
+</div>
+</section>
+</aside>
+
+<main class="col col-center">
+<section class="feature" id="feature" aria-label="Gia Hamilton">
+<canvas id="tunnel" aria-hidden="true"></canvas>
+<div class="slide" aria-hidden="true"><img src="images/meadow.jpg" alt="" width="1200" height="1600"></div>
+<div class="slide" aria-hidden="true"><img src="images/ridge.jpg" alt="" width="1200" height="1600"></div>
+<div class="feature-shade"></div>
+<div class="feature-copy">
+<p class="feature-line">Electrical Engineering, University of New Mexico, expected May 2028</p>
+<div class="feature-actions"><a class="btn green" href="#projects">View projects</a></div>
+</div>
+<div class="feature-tools">
+<div class="slide-dots" role="group" aria-label="Feature slides">
+<button class="slide-btn" type="button" hidden aria-current="true" aria-label="Tunnel">1</button>
+<button class="slide-btn" type="button" hidden aria-current="false" aria-label="Landscape photo">2</button>
+<button class="slide-btn" type="button" hidden aria-current="false" aria-label="Landscape photo">3</button>
+</div>
+<button class="motion-toggle" type="button" hidden aria-pressed="false">Pause motion</button>
+</div>
+</section>
+
+<section class="widget" id="posts" aria-labelledby="posts-title">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h7l3 3v10H3zM9.5 1.5v3H13M5 7.5h6M5 10h6M5 12.5h4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><h2 class="widget-title" id="posts-title">Posts</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="posts-body" aria-label="Collapse Posts" hidden>&minus;</button></div>
+<div class="widget-body" id="posts-body">
+<!-- Add new posts above older ones. Copy the article block and give it a unique id. -->
+<div class="posts-list">
+<article class="post" id="post-2026-12-30">
+<div class="post-head"><h3 class="post-title">First post</h3><time datetime="2026-12-30">Dec 30, 2026</time></div>
+<div class="post-body"><p>This is my sick and professional website and I hope you all like it. So many years working various jobs - I surely have the skills you need. From service, sales, research, and just general electricity based things. How does magnetism work? What the Maxwell-Faraday's Laws? FPGAs??? Rest assured, I've got all the answers.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="widget" id="about">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 7h1.6v5H7.2zM7.2 4h1.6v1.7H7.2z"/></svg></span><h2 class="widget-title">About Me</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="about-body" aria-label="Collapse About Me" hidden>&minus;</button></div>
+<div class="widget-body" id="about-body">
+<p>I'm a junior in electrical engineering at UNM in Albuquerque. I'm graduating in May 2028. Before UNM, I did my associate degrees in engineering and math at CNM. Last summer, I did clean room research at CHTM.</p>
+<p>I'm interested in RF and electronics. I'm looking for a Summer 2027 internship.</p>
+<p>I like to climb, hike, play games, and play music.</p>
+</div>
+</section>
+
+<div id="projects" class="col">
+<section class="widget project" id="spark-gap" aria-labelledby="spark-gap-title">
+<div class="widget-head project-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></span><h2 class="widget-title" id="spark-gap-title">Triggered Spark Gap Electrode Modeling</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="spark-gap-body" aria-label="Collapse Triggered Spark Gap Electrode Modeling" hidden>&minus;</button></div>
+<div class="widget-body project-body" id="spark-gap-body">
+<p class="meta"><span class="part">MATLAB, COMSOL, and electrode profile design&nbsp;|</span> <span class="part">Spring to Summer 2026</span></p>
+<p>This project looks at electrode shapes for a triggered spark gap. The design point is 30 kV across a 6 mm gap, with a trigger probe on the axis in the middle of the gap. The idea is to shape the electrodes so the field is strongest near the center, where the spark should start, without losing much of the hold-off voltage.</p>
+<ul><li>One MATLAB script runs random walks in the axisymmetric spark gap with the center probe to see where the discharge path tends to go. It uses the axisymmetric form of Laplace's equation and weighted walk steps. It runs walks out from the probe and walks in from the electrodes, then combines them into a corridor.</li>
+<li>A breakdown probability toolkit takes the field along the axis, applies the streamer criterion, finds the self-break voltage at different pressures, and turns that into a breakdown probability curve.</li>
+<li>The electrode profiles come from conformal mapping. They include Rogowski, Bruce, and Borda style edges and a small bump in the middle. The profiles were turned into 3D electrode shapes, and the design workbook walks through checking them in COMSOL.</li></ul>
+<figure style="--fig-width: 851px"><a class="image-link" href="images/breakdown.png"><img src="images/breakdown.png" alt="Breakdown math chain: on-axis field, streamer integral, self-break voltage vs pressure, and breakdown probability." width="1600" height="1152"></a><figcaption>Breakdown math chain: on-axis field, streamer integral, self-break voltage vs pressure, and breakdown probability.</figcaption></figure>
+<figure style="--fig-width: 1003px"><a class="image-link" href="images/montage.jpg"><img src="images/montage.jpg" alt="Six two-electrode designs for the 30 kV gap, with the trigger probe in red at mid-gap." width="1600" height="926"></a><figcaption>Six two-electrode designs for the 30 kV gap, with the trigger probe in red at mid-gap.</figcaption></figure>
+<div class="pair" style="--columns: minmax(0, 3.3fr) minmax(0, 2.35fr)">
+<figure style="--fig-width: 502px"><a class="image-link" href="images/cad.jpg"><img src="images/cad.jpg" alt="CAD cutaway of the spark gap assembly with the electrodes and the trigger probe." width="1542" height="1245"></a><figcaption>CAD cutaway of the spark gap assembly with the electrodes and the trigger probe.</figcaption></figure>
+<figure style="--fig-width: 357px"><a class="image-link" href="images/comsol3d.jpg"><img src="images/comsol3d.jpg" alt="COMSOL electric field between the two electrodes." width="894" height="1326"></a><figcaption>COMSOL electric field between the two electrodes.</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="widget project" id="labview-chaos-game" aria-labelledby="labview-chaos-game-title">
+<div class="widget-head project-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></span><h2 class="widget-title" id="labview-chaos-game-title">Chaos Game Shape Generator in LabVIEW</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="labview-chaos-game-body" aria-label="Collapse Chaos Game Shape Generator in LabVIEW" hidden>&minus;</button></div>
+<div class="widget-body project-body" id="labview-chaos-game-body">
+<p class="meta"><span class="part">ECE 206L Instrumentation&nbsp;|</span> <span class="part">Fall 2025&nbsp;|</span> <span class="part">Two-person project</span></p>
+<p>The chaos game is a simple way to draw fractals. You start with the corners of a polygon and a point. Each step you pick a random corner and move part of the way toward it, then plot the new point. After thousands of points, a fractal pattern shows up.</p>
+<p>The LabVIEW program lets the user set the ratio, the number of points, the number of polygon sides, and a shift around the unit circle. It places the corners on a circle, picks corners with a random number generator, and plots each new point on an XY graph. A progress bar shows how far along the run is, and the plot marks the first point, the next 5 points, and the rest in different colors. The project has a main VI plus subVIs for the random number generator and for saving the corner points.</p>
+<p>With 3 sides and a ratio of 0.5 it draws the Sierpinski triangle. With 5 sides it draws a pentagon pattern with holes. The ratio and the rules for picking corners change what shape comes out.</p>
+<div class="pair" style="--columns: minmax(0, 3.45fr) minmax(0, 3.45fr)">
+<figure style="--fig-width: 524px"><a class="image-link" href="images/pentagon_fp.png"><img src="images/pentagon_fp.png" alt="Front panel with 5 sides, ratio 0.49, and 25,000 points." width="924" height="606"></a><figcaption>Front panel with 5 sides, ratio 0.49, and 25,000 points.</figcaption></figure>
+<figure style="--fig-width: 524px"><a class="image-link" href="images/pentagon.png"><img src="images/pentagon.png" alt="Corner numbers and symmetry lines drawn on the pentagon pattern." width="924" height="606"></a><figcaption>Corner numbers and symmetry lines drawn on the pentagon pattern.</figcaption></figure>
+</div>
+<figure style="--fig-width: 760px"><a class="image-link" href="images/sierp_crop.png"><img src="images/sierp_crop.png" alt="Early version of the block diagram and front panel drawing a Sierpinski triangle." width="1592" height="1053"></a><figcaption>Early version of the block diagram and front panel drawing a Sierpinski triangle.</figcaption></figure>
+</div>
+</section>
+<section class="widget project" id="chtm-research" aria-labelledby="chtm-research-title">
+<div class="widget-head project-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></span><h2 class="widget-title" id="chtm-research-title">Student Researcher, Center for High Technology Materials (CHTM)</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="chtm-research-body" aria-label="Collapse Student Researcher, Center for High Technology Materials (CHTM)" hidden>&minus;</button></div>
+<div class="widget-body project-body" id="chtm-research-body">
+<p class="meta"><span class="part">University of New Mexico&nbsp;|</span> <span class="part">Summer 2026&nbsp;|</span> <span class="part">Prof. Francesca Cavallo's group</span></p>
+<ul><li>Performed HF wet etches on Cr/Au samples in the clean room.</li>
+<li>Took microscope images to characterize the 3D shapes the films formed after etching.</li>
+<li>Supported a study of how tensile and compressive residual stress drives self-assembled Cr/Au nanomembranes into different shapes.</li></ul>
+<div class="pair research-pair" style="--columns: minmax(0, 0.78fr) minmax(0, 1.22fr)">
+<figure style="--fig-width: 420px"><a class="image-link" href="images/cleanroom.jpg"><img src="images/cleanroom.jpg" alt="Me in the clean room." width="1050" height="1400"></a><figcaption>Me in the clean room.</figcaption></figure>
+<figure style="--fig-width: 638px"><a class="image-link" href="images/sem.jpg"><img src="images/sem.jpg" alt="SEM image of a sample I etched, after it curled into a 3D shape. The image was taken by senior researchers in the group." width="1496" height="1079"></a><figcaption>SEM image of a sample I etched, after it curled into a 3D shape. The image was taken by senior researchers in the group.</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="widget project" id="food-ordering-system" aria-labelledby="food-ordering-system-title">
+<div class="widget-head project-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></span><h2 class="widget-title" id="food-ordering-system-title">UNM Food Ordering System in C</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="food-ordering-system-body" aria-label="Collapse UNM Food Ordering System in C" hidden>&minus;</button></div>
+<div class="widget-body project-body" id="food-ordering-system-body">
+<p class="meta"><span class="part">ECE 131 group project&nbsp;|</span> <span class="part">Spring 2026&nbsp;|</span> <span class="part"><a href="https://github.com/worlddotcomm/UNM-Ordererer">github.com/worlddotcomm/UNM-Ordererer</a></span></p>
+<p>A menu based ordering program for a campus cafe, written in C. The user logs in as a student or continues as a guest, picks a campus location, and adds items to a cart. The program checks the input and tracks inventory. At checkout it adds tax, takes a payment choice and a tip, and prints an itemized receipt. It can also save the receipt to a file.</p>
+<p>The code is split into separate files, with one function per task, such as login, restaurant selection, item selection, cart, payment, and receipt printing. The repository also has the project documentation and a flowchart of how the functions connect. I was the documentation and report lead on the team, responsible for the project report and the presentation materials.</p>
+<figure style="--fig-width: 640px"><a class="image-link" href="images/cafe.png"><img src="images/cafe.png" alt="Main menu of the ordering program." width="1028" height="410"></a><figcaption>Main menu of the ordering program.</figcaption></figure>
+</div>
+</section>
+</div>
+</main>
+
+<aside class="col col-right" aria-label="Project index and pics">
+<nav class="widget" id="project-index" aria-label="Projects">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></span><h2 class="widget-title">Projects</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="project-index-body" aria-label="Collapse Projects" hidden>&minus;</button></div>
+<div class="widget-body" id="project-index-body">
+<ol class="index-list">
+<li><a href="#spark-gap">Triggered Spark Gap Electrode Modeling</a></li>
+<li><a href="#labview-chaos-game">Chaos Game Shape Generator in LabVIEW</a></li>
+<li><a href="#chtm-research">Student Researcher, Center for High Technology Materials (CHTM)</a></li>
+<li><a href="#food-ordering-system">UNM Food Ordering System in C</a></li>
+</ol>
+</div>
+</nav>
+<section class="widget" id="pics">
+<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13v11h-13z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12l3.5-4 2.5 2.5 2-2 2.5 3.5z"/><circle cx="11" cy="5.5" r="1.3"/></svg></span><h2 class="widget-title">Pics</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="pics-body" aria-label="Collapse Pics" hidden>&minus;</button></div>
+<div class="widget-body" id="pics-body">
+<div class="pics-grid">
+<figure><a href="images/hike.jpg"><img src="images/hike.jpg" alt="Gia hiking" width="1200" height="900" loading="lazy"></a><figcaption>Hiking</figcaption></figure>
+<figure><a href="images/climbing.jpg"><img src="images/climbing.jpg" alt="Climbing" width="1200" height="1600" loading="lazy"></a><figcaption>Climbing</figcaption></figure>
+<figure><a href="images/meadow.jpg"><img src="images/meadow.jpg" alt="Mountain landscape" width="1200" height="1600" loading="lazy"></a><figcaption>Mountain landscape</figcaption></figure>
+<figure><a href="images/ridge.jpg"><img src="images/ridge.jpg" alt="Mountain landscape" width="1200" height="1600" loading="lazy"></a><figcaption>Mountain landscape</figcaption></figure>
+</div>
+</div>
+</section>
+</aside>
+</div>
+</div>
+
+<footer><a href="#top">Back to top</a></footer>
+<noscript><style>.slide, .feature-tools { display: none !important; }</style></noscript>
+<script>
+(() => {
+  document.querySelectorAll('.collapse').forEach(btn => {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const w = btn.closest('.widget');
+      const collapsed = w.classList.toggle('collapsed');
+      btn.setAttribute('aria-expanded', String(!collapsed));
+      btn.textContent = collapsed ? '+' : '\u2212';
+      const label = btn.getAttribute('aria-label').replace(/^(Collapse|Expand) /, '');
+      btn.setAttribute('aria-label', (collapsed ? 'Expand ' : 'Collapse ') + label);
+    });
+  });
+
+  const bannerBtn = document.querySelector('.pause-control');
+  const banner = document.querySelector('.album-banner');
+  if (bannerBtn && banner) {
+    bannerBtn.hidden = false;
+    bannerBtn.addEventListener('click', () => {
+      const paused = banner.classList.toggle('paused');
+      bannerBtn.setAttribute('aria-pressed', String(paused));
+      bannerBtn.textContent = paused ? 'Play album banner' : 'Pause album banner';
+    });
+  }
+
+  const canvas = document.getElementById('tunnel');
+  const feature = document.querySelector('.feature');
+  const toggle = document.querySelector('.motion-toggle');
+  if (!canvas || !feature) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) { feature.classList.add('no-canvas'); return; }
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let W = 0, H = 0;
+  const RINGS = 32;
+  const SPOKES = 16;
+  const SEG = 90;
+  const speed = 0.11;
+  let elapsed = 0;
+  let raf = 0;
+  let visible = true;
+  let userPaused = false;
+  let slide = 0;
+
+  function resize() {
+    const r = feature.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function wobble(a, k, t) {
+    return 1
+      + 0.09 * Math.sin(3 * a + 0.65 * k + t * 0.5)
+      + 0.055 * Math.sin(5 * a - 1.2 * k - t * 0.35)
+      + 0.032 * Math.sin(8 * a + 1.8 * k + t * 0.28)
+      + 0.018 * Math.sin(12 * a - 0.4 * k + t * 0.7);
+  }
+
+  function draw(t) {
+    ctx.fillStyle = '#020402';
+    ctx.fillRect(0, 0, W, H);
+    const cx = W * 0.5;
+    const cy = H * 0.42;
+    const scale = Math.max(W, H) * 0.72;
+    const travel = (t * speed) % 1;
+
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.34);
+    glow.addColorStop(0, 'rgba(230,255,190,0.95)');
+    glow.addColorStop(0.08, 'rgba(160,255,70,0.6)');
+    glow.addColorStop(0.35, 'rgba(70,180,20,0.18)');
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    const rings = [];
+    for (let k = 0; k < RINGS; k++) {
+      let d = k + 1 - travel;
+      if (d < 0.35) d += RINGS;
+      rings.push({ d: d, k: k });
+    }
+
+    ctx.lineWidth = 1;
+    for (let s = 0; s < SPOKES; s++) {
+      const a = (s / SPOKES) * Math.PI * 2 + 0.2;
+      const ordered = rings.slice().sort((x, y) => x.d - y.d);
+      ctx.beginPath();
+      ordered.forEach((item, i) => {
+        const rr = (scale / item.d) * wobble(a, item.k, t);
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr * 0.9;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = 'rgba(130,235,45,0.28)';
+      ctx.stroke();
+    }
+
+    rings.slice().sort((a, b) => b.d - a.d).forEach(item => {
+      const d = item.d, k = item.k;
+      const near = Math.max(0, Math.min(1, 1 - (d - 0.6) / RINGS));
+      const fadeIn = Math.min(1, (RINGS + 0.6 - d) / 5);
+      const alpha = (0.16 + 0.8 * Math.pow(near, 1.45)) * fadeIn;
+      ctx.beginPath();
+      for (let i = 0; i <= SEG; i++) {
+        const a = (i / SEG) * Math.PI * 2;
+        const rr = (scale / d) * wobble(a, k, t);
+        const x = cx + Math.cos(a) * rr;
+        const y = cy + Math.sin(a) * rr * 0.9;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.shadowColor = 'rgba(160,255,70,0.85)';
+      ctx.shadowBlur = near > 0.45 ? 12 * near : 0;
+      ctx.lineWidth = 0.7 + 1.8 * near;
+      const red = Math.round(80 + 130 * near);
+      const green = Math.round(175 + 70 * near);
+      const blue = Math.round(25 + 70 * near);
+      ctx.strokeStyle = 'rgba(' + red + ',' + green + ',' + blue + ',' + alpha.toFixed(3) + ')';
+      ctx.stroke();
+    });
+    ctx.shadowBlur = 0;
+
+    const coreR = Math.min(W, H) * 0.075;
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+    core.addColorStop(0, 'rgba(250,255,230,0.98)');
+    core.addColorStop(0.45, 'rgba(200,255,110,0.7)');
+    core.addColorStop(1, 'rgba(120,230,40,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(cx, cy, coreR, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    raf = 0;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    elapsed += dt;
+    if (slide === 0) draw(elapsed);
+    if (shouldRun()) raf = requestAnimationFrame(frame);
+  }
+  function shouldRun() {
+    return slide === 0 && visible && !userPaused && !reduce.matches && !document.hidden;
+  }
+  function start() {
+    if (raf || !shouldRun()) return;
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  }
+
+  resize();
+  draw(reduce.matches ? 3 : 0.4);
+  feature.classList.add('canvas-ready');
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) start(); else stop();
+    }, { threshold: 0.02 }).observe(feature);
+  }
+  start();
+
+  if (toggle) {
+    if (!reduce.matches) toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggle.setAttribute('aria-pressed', String(userPaused));
+      toggle.textContent = userPaused ? 'Play motion' : 'Pause motion';
+      if (userPaused) stop(); else start();
+    });
+  }
+
+  const slides = Array.from(feature.querySelectorAll('.slide'));
+  const dots = Array.from(document.querySelectorAll('.slide-btn'));
+  function setSlide(n) {
+    slide = n;
+    feature.classList.toggle('show-slide', n !== 0);
+    slides.forEach((el, i) => el.classList.toggle('on', i === n - 1));
+    dots.forEach((b, i) => b.setAttribute('aria-current', String(i === n)));
+    if (toggle) toggle.hidden = reduce.matches || n !== 0;
+    if (n === 0) { draw(elapsed); start(); } else stop();
+  }
+  dots.forEach((b, i) => {
+    b.hidden = false;
+    b.addEventListener('click', () => setSlide(i));
+  });
+
+  reduce.addEventListener('change', () => {
+    if (reduce.matches) {
+      stop();
+      draw(3);
+      if (toggle) toggle.hidden = true;
+    } else {
+      if (toggle && slide === 0) toggle.hidden = false;
+      start();
+    }
+  });
+  window.addEventListener('resize', () => { resize(); if (!raf) draw(elapsed); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
+})();
+</script>
+<script src="music-player.js"></script>
+<script>
+(() => {
+ const list=document.querySelector('#posts .posts-list');
+ if(!list) return;
+ const posts=[...list.querySelectorAll(':scope > .post')];
+ posts.sort((a,b)=>{
+   const da=a.querySelector('time').getAttribute('datetime');
+   const db=b.querySelector('time').getAttribute('datetime');
+   return db.localeCompare(da);
+ });
+ posts.forEach(p=>list.appendChild(p));
+})();
+</script>
+</body>
+</html>
