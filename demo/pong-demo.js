@@ -36,34 +36,41 @@
     ctx.setLineDash([]);
     if (!pong) return;
     ctx.fillStyle = "#8cff1a";
-    ctx.fillRect(16, pong._pong_player_y(), 10, 70);
-    ctx.fillRect(w - 26, pong._pong_cpu_y(), 10, 70);
-    ctx.fillRect(pong._pong_ball_x(), pong._pong_ball_y(), 10, 10);
+    ctx.fillRect(16, pong._web_pong_player_y(), 10, 70);
+    ctx.fillRect(w - 26, pong._web_pong_cpu_y(), 10, 70);
+    ctx.fillRect(pong._web_pong_ball_x(), pong._web_pong_ball_y(), 10, 10);
     ctx.fillStyle = "#ffd21f";
     ctx.font = "28px monospace";
     ctx.textAlign = "center";
-    ctx.fillText(String(pong._pong_player_score()), w / 2 - 40, 36);
-    ctx.fillText(String(pong._pong_cpu_score()), w / 2 + 40, 36);
-    if (pong._pong_game_over()) {
+    ctx.fillText(String(pong._web_pong_player_score()), w / 2 - 40, 36);
+    ctx.fillText(String(pong._web_pong_cpu_score()), w / 2 + 40, 36);
+    if (pong._web_pong_game_over()) {
       ctx.fillStyle = "#d6ddd2";
       ctx.font = "22px monospace";
-      const msg = pong._pong_player_score() > pong._pong_cpu_score() ? "You win" : "Computer wins";
+      const msg = pong._web_pong_player_score() > pong._web_pong_cpu_score() ? "You win" : "Computer wins";
       ctx.fillText(msg, w / 2, h / 2);
     }
   }
 
+  let accumulator = 0;
+  let frame = 0;
   function loop(t) {
     if (!running) return;
-    const dt = last ? (t - last) / 1000 : 0;
+    let dt = last ? (t - last) / 1000 : 0;
     last = t;
+    if (dt > 0.1) dt = 0.1;
+    accumulator += dt;
     if (pong) {
-      if (keys.up && !keys.down) pong._pong_set_dir(-1);
-      else if (keys.down && !keys.up) pong._pong_set_dir(1);
-      else pong._pong_set_dir(0);
-      pong._pong_update(dt);
+      while (accumulator >= 1 / 60) {
+        if (keys.up && !keys.down) pong._web_pong_set_dir(-1);
+        else if (keys.down && !keys.up) pong._web_pong_set_dir(1);
+        else pong._web_pong_set_dir(0);
+        pong._web_pong_update();
+        accumulator -= 1 / 60;
+      }
     }
     draw();
-    requestAnimationFrame(loop);
+    frame = requestAnimationFrame(loop);
   }
 
   async function start() {
@@ -75,7 +82,9 @@
       if (!pong) {
         pong = await createPong({ locateFile: (path) => "demo/" + path });
       }
-      pong._pong_reset();
+      pong._web_pong_reset();
+      cancelAnimationFrame(frame);
+      accumulator = 0;
       running = true;
       active = true;
       last = 0;
@@ -97,17 +106,17 @@
 
   canvas.addEventListener("mousemove", (e) => {
     if (!pong || !running) return;
-    pong._pong_set_player_center(courtY(e.clientY));
+    pong._web_pong_set_player_center(courtY(e.clientY));
   });
   canvas.addEventListener("touchmove", (e) => {
     if (!pong || !running) return;
     e.preventDefault();
-    pong._pong_set_player_center(courtY(e.touches[0].clientY));
+    pong._web_pong_set_player_center(courtY(e.touches[0].clientY));
   }, { passive: false });
   canvas.addEventListener("touchstart", (e) => {
     if (!pong || !running) return;
     e.preventDefault();
-    pong._pong_set_player_center(courtY(e.touches[0].clientY));
+    pong._web_pong_set_player_center(courtY(e.touches[0].clientY));
   }, { passive: false });
 
   function isMoveKey(e) {
