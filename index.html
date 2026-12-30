@@ -345,8 +345,8 @@ a.wordmark, a.wordmark:visited, a.wordmark:hover { color: #d8f7c5; }
 .demo-term { margin-top: 14px; border: 1px solid #2c362b; background: #050805; }
 .demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #2c362b; background: var(--panel-2); }
 .demo-bar span { color: var(--yellow); font-family: var(--display); text-transform: uppercase; letter-spacing: .05em; font-size: 14px; }
-.demo-term button, .pong-controls button, .demo-form button { font: 12px Verdana, Tahoma, Arial, sans-serif; color: var(--green); background: linear-gradient(#252c24,#0b0e0b); border: 1px solid #000; border-top-color: #465244; border-left-color: #384236; padding: 6px 10px; cursor: pointer; }
-.demo-term button:hover, .pong-controls button:hover, .demo-form button:hover { color: var(--yellow); }
+.demo-term button, .demo-form button { font: 12px Verdana, Tahoma, Arial, sans-serif; color: var(--green); background: linear-gradient(#252c24,#0b0e0b); border: 1px solid #000; border-top-color: #465244; border-left-color: #384236; padding: 6px 10px; cursor: pointer; }
+.demo-term button:hover, .demo-form button:hover { color: var(--yellow); }
 .demo-out { margin: 0; padding: 8px; height: 280px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #d6f5c8; font: 12px/1.45 Consolas, "Courier New", monospace; }
 .demo-form { display: flex; gap: 6px; padding: 6px 8px; border-top: 1px solid #2c362b; }
 .demo-form input { flex: 1 1 auto; min-width: 0; font: 16px Consolas, "Courier New", monospace; color: #d6f5c8; background: #000; border: 1px solid #3a463a; padding: 6px; }
@@ -356,17 +356,6 @@ a.wordmark, a.wordmark:visited, a.wordmark:hover { color: #d8f7c5; }
 .code-details[open] summary { border-bottom: 1px solid var(--line); }
 .code-pick { display: block; margin: 8px; max-width: 100%; font: 12px Verdana, sans-serif; color: var(--text); background: #050805; border: 1px solid #3a463a; padding: 4px; }
 .code-view { margin: 0 8px 8px; padding: 8px; max-height: 320px; overflow: auto; white-space: pre; background: #050805; color: var(--text); border: 1px solid var(--line); font: 12px/1.45 Consolas, "Courier New", monospace; }
-.pong-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: start; }
-.page-wide { margin-top: 0; }
-.pong-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
-#pong-status { color: #aab4a6; font-size: 12px; }
-#pong-canvas { display: block; width: 100%; height: auto; background: #050805; border: 1px solid #2c362b; touch-action: none; }
-#pong-canvas:focus { outline: 2px solid var(--yellow); outline-offset: 2px; }
-.pong-code { margin: 0; padding: 10px; height: 404px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #050805; color: var(--text); border: 1px solid var(--line); font: 13px/1.45 Consolas, "Courier New", monospace; }
-@media (max-width: 1000px) {
-  .pong-layout { grid-template-columns: minmax(0, 1fr); }
-  .pong-code { height: auto; max-height: 420px; }
-}
 @media (max-width: 760px) {
   .demo-out { height: 240px; }
 }
@@ -762,7 +751,6 @@ fprintf('Min temp of %.2f at time %.1f minutes\n', min_temp, time_min)</code></p
 <li><a href="#labview-chaos-game">Chaos Game Shape Generator in LabVIEW</a></li>
 <li><a href="#chtm-research">Student Researcher, Center for High Technology Materials (CHTM)</a></li>
 <li><a href="#food-ordering-system">UNM Food Ordering System in C</a></li>
-<li><a href="#pong">Pong in C++</a></li>
 </ol>
 </div>
 </nav>
@@ -779,21 +767,6 @@ fprintf('Min temp of %.2f at time %.1f minutes\n', min_temp, time_min)</code></p
 </section>
 </aside>
 </div>
-</div>
-
-<div class="page page-wide">
-<section class="widget" id="pong" aria-labelledby="pong-title">
-<div class="widget-head"><span class="icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h3v10H2zM11 3h3v10h-3zM7.5 7.5h1v1h-1z"/></svg></span><h2 class="widget-title" id="pong-title">Pong in C++</h2><button class="collapse" type="button" aria-expanded="true" aria-controls="pong-body" aria-label="Collapse Pong in C++" hidden>&minus;</button></div>
-<div class="widget-body" id="pong-body">
-<div class="pong-layout">
-<div>
-<div class="pong-controls"><button type="button" id="pong-start">Start</button><span id="pong-status">Player vs computer. First to 5.</span></div>
-<canvas id="pong-canvas" width="640" height="360" tabindex="0" aria-label="Pong game"></canvas>
-</div>
-<pre class="pong-code" id="pong-code" tabindex="0" aria-label="Pong C++ source"></pre>
-</div>
-</div>
-</section>
 </div>
 
 <footer><a href="#top">Back to top</a></footer>
@@ -1022,6 +995,5 @@ fprintf('Min temp of %.2f at time %.1f minutes\n', min_temp, time_min)</code></p
 })();
 </script>
 <script src="demo/cafe-demo.js"></script>
-<script src="demo/pong-demo.js"></script>
 </body>
 </html>
