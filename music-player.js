@@ -13,6 +13,7 @@
  let userPaused=false;
  let muted=false;
  let seeking=false;
+ const GESTURES=['pointerdown','mousedown','touchend','click','keydown'];
 
  audio.volume=.35;
  audio.loop=tracks.length===1;
@@ -47,8 +48,7 @@
    render();
  }
  function stopListening(){
-   document.removeEventListener('click',firstInteraction,true);
-   document.removeEventListener('keydown',firstInteraction,true);
+   for(const t of GESTURES) document.removeEventListener(t,firstInteraction,true);
  }
  function start(){
    try{
@@ -137,7 +137,6 @@
  });
 
  load(0);
- document.addEventListener('click',firstInteraction,true);
- document.addEventListener('keydown',firstInteraction,true);
+ for(const t of GESTURES) document.addEventListener(t,firstInteraction,{capture:true,passive:true});
  start();
 })();
